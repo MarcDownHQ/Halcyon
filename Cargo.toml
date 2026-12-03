@@ -18,7 +18,7 @@ missing_panics_doc = "allow"
 must_use_candidate = "allow"
 
 [target.'cfg(target_family = "wasm")'.dependencies]
-wit-bindgen = "0.63.0"
+nightglass-plugin = { git = "https://github.com/MarcDownHQ/nightglass", tag = "contract-v0.6.0" }
 
 [profile.release]
 opt-level = "s"

@@ -33,11 +33,11 @@ The diff: `git diff origin/master...HEAD` (exclude `Cargo.lock` from reading; a 
 `Cargo.toml`).
 
 Spawn **independent finder subagents in parallel** (one Agent tool call with several invocations), each over the
-same diff with a different lens. Give every finder the clean-room rule: it reads the diff, `src/`, `wit/`, `tests/`
+same diff with a different lens. Give every finder the clean-room rule: it reads the diff, `src/`, `tests/`
 and `brain/` only, and never opens third-party YouTube client code (yt-dlp, Grayjay, SmartTube, YouTube.js,
 BgUtils or any clone) to check a claim. One finder per lens, scaled to what the diff touches:
 
-- **Contract / WIT boundary** - `wit/provider.wit` is the contract. Only `src/wasm.rs` touches wit-bindgen, and it
+- **Contract / WIT boundary** - the `nightglass-plugin` crate is the contract. Only `src/wasm.rs` touches it, and it
   holds conversions, no logic (it is not covered). Everything else builds and is tested natively. The host's limits
   in `brain/architecture/host-contract.md` hold: stream addresses are network schemes, `describe` stays instant and
   touches no storage, `filter` passes media through untouched, calls fit their time limits.

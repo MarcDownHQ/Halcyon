@@ -69,7 +69,7 @@ truth for the code - if a doc disagrees with reality, fix the doc.
   file as it was: it records what was seen that day.
 - A fact that answers or changes an open question of `brain/specs/SPEC.md` section 13 -> the matching Q entry in
   `TODO.md`. `SPEC.md` itself changes only with a new research pass or to point at an observation that overrides it.
-- `wit/provider.wit` re-vendored -> `brain/architecture/host-contract.md` and the commit in the WIT header.
+- The `nightglass-plugin` tag bumped in `Cargo.toml` -> `brain/architecture/host-contract.md`.
 - The n or signature solver, the player script or rquickjs changed -> `brain/architecture/challenges.md`.
 - Release or CI changed -> `brain/architecture/distribution.md`. The gate, the coverage floor, fixtures or the probe
   etiquette changed -> `brain/architecture/testing.md`.
@@ -105,5 +105,5 @@ When asked to verify the brain matches reality:
 5. If a feature shipped or was removed, update the indexes (`BRAIN.md`, the two `index.md`) too.
 
 For a broad audit, fan out read-only agents (one per architecture or feature doc) that each diff their doc against
-its `## Sources`, then apply the fixes. Tell each agent the clean-room rule: brain, `src/`, `wit/` and YouTube only,
+its `## Sources`, then apply the fixes. Tell each agent the clean-room rule: brain, `src/` and YouTube only,
 never third-party YouTube client code.

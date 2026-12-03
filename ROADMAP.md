@@ -7,8 +7,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## M0 - Foundation
 
-- [x] Single Rust crate building a `wasm32-wasip2` component against Nightglass's `wit/provider.wit` (vendored,
-      `nightglass:provider@0.4.0`), with the logic in plain Rust and wit-bindgen only in `src/wasm.rs`.
+- [x] Single Rust crate building a `wasm32-wasip2` component against the Nightglass contract (now the
+      `nightglass-plugin` crate, `nightglass:provider@0.6.0`), with the logic in plain Rust and the bindings only in
+      `src/wasm.rs`.
 - [x] CI on GitHub-hosted runners: format, clippy (host and wasm), tests, the component builds.
 - [x] 98% line coverage floor (`scripts/coverage.sh --check`, a CI job).
 - [x] Docs: `CLAUDE.md`, README, roadmap, TODO, changelog, and the brain.

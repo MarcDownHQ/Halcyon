@@ -1,10 +1,12 @@
-//! The component boundary: `wit/provider.wit` exports and imports, adapted to the plain Rust of the crate.
+//! The component boundary: the Nightglass contract's exports and imports, from the `nightglass-plugin` crate, adapted to
+//! the plain Rust of the crate.
 
 #![allow(clippy::too_many_arguments, clippy::same_length_and_capacity, reason = "the code wit-bindgen generates")]
 
-use crate::model;
+use nightglass_plugin::types::{Catalog, Channel, Config, Episode, Error, Movie, Playback, Preset, ProviderInfo, Series};
+use nightglass_plugin::{Guest, export};
 
-wit_bindgen::generate!({ path: "wit", world: "provider" });
+use crate::model;
 
 struct Halcyon;
 
@@ -20,11 +22,7 @@ impl Guest for Halcyon {
             name: info.name,
             fields: Vec::new(),
             resolves_streams: info.resolves_streams,
-            presets: info
-                .presets
-                .into_iter()
-                .map(|p| nightglass::provider::types::Preset { label: p.label, name: p.name, config: p.config })
-                .collect(),
+            presets: info.presets.into_iter().map(|p| Preset { label: p.label, name: p.name, config: p.config }).collect(),
         }
     }
 
@@ -50,10 +48,6 @@ impl Guest for Halcyon {
 
     fn episode_url(_config: Config, _series: Series, _episode: Episode) -> Result<Playback, Error> {
         Err(not_yet())
-    }
-
-    fn filter(_config: Config, _url: String, media: Media) -> Result<Media, Error> {
-        Ok(media)
     }
 }
 
