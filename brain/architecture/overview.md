@@ -5,8 +5,8 @@ One crate, `halcyon`, built two ways:
 - for `wasm32-wasip2` as a `cdylib`: the component Nightglass loads, `halcyon.wasm`;
 - natively as an `rlib`: what the tests and the coverage run.
 
-Only `src/wasm.rs` is wasm-specific (`#[cfg(target_family = "wasm")]`). It runs `wit_bindgen::generate!` on
-`wit/provider.wit` and implements the generated `Guest` trait by calling `provider`, converting records on the way.
+Only `src/wasm.rs` is wasm-specific (`#[cfg(target_family = "wasm")]`). It implements the `Guest` trait of the
+`nightglass-plugin` crate (the contract's bindings) by calling `provider`, converting records on the way.
 Everything else is plain Rust, so it builds and is tested on the host, and `wasm.rs` stays free of logic: it is not
 measured by the coverage.
 

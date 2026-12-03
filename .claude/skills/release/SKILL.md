@@ -22,7 +22,7 @@ version's `CHANGELOG.md` section. The workflow is `.github/workflows/release.yml
   leave it out on purpose.
 - Last version: `git describe --tags --abbrev=0` (tags are `vX.Y.Z`; before the first release there is none, and
   `Cargo.toml` already says `0.1.0`). Pick the next semver: minor for a milestone, new fields or new behaviour, patch
-  for fix-only. A change to the vendored WIT that needs a newer Nightglass is a minor bump that says so in the
+  for fix-only. Moving to a `nightglass-plugin` tag that needs a newer Nightglass is a minor bump that says so in the
   changelog.
 
 ## 2. Docs sweep (review against `git diff v<last>..HEAD`)

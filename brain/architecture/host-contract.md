@@ -1,8 +1,10 @@
 # The host contract
 
-`wit/provider.wit` (package `nightglass:provider@0.4.0`, world `provider`) is vendored from Nightglass; its header
-names the source commit. Nightglass is MIT. Each export below is marked with what it does today and, where it is
-still to build, what it is **(Planned)** to do and when.
+The contract is Nightglass's `contract/wit/provider.wit` (package `nightglass:provider@0.6.0`, world `provider`), taken
+through the `nightglass-plugin` crate at the `contract-v0.6.0` tag (`Cargo.toml`). Nightglass is MIT. Halcyon exports
+none of the optional interfaces (`filter`, `license`, each a Cargo feature of the crate): it plays no DRM, and filters
+nothing until a probe calls for it. Each export below is marked with what it does today and, where it is still to
+build, what it is **(Planned)** to do and when.
 
 ## Exports
 
@@ -14,7 +16,7 @@ still to build, what it is **(Planned)** to do and when.
 | `movie-url`, `episode-url` | not implemented yet | The shared resolver: `/player`, then a URL plus tracks (M1) |
 | `stream-url` | not implemented yet | A live's HLS manifest (M3) |
 | `catchup-url` | not implemented yet | `http(501)` until M8, then a synthesised `sq` playlist |
-| `filter` | Returns the media unchanged | Only if a live HLS playlist ever carries `n` (SPEC 9.4), or for the M8 catch-up playlist |
+| `filter` | Not exported (optional interface) | Only if a live HLS playlist ever carries `n` (SPEC 9.4), or for the M8 catch-up playlist |
 
 Catalog ids stay stable across refreshes (the app keys favourites and progress on them): `ch:<UCid>` and
 `pl:<playlistId>` for series, `<videoId>` for episodes and movies, `live:<videoId>` and `chlive:<UCid>` for
@@ -37,7 +39,7 @@ channels. The `stream` of a playable item is opaque (`v:<videoId>`, `chlive:<UCi
 A `playback` with a `relay` makes the player open a 127.0.0.1 address: the app fetches the stream itself and rewrites
 HLS playlists so everything they name comes back through it. It rewrites HLS, not DASH. Without `filter`, answers
 stream through with `Range` passed along; with `filter`, every answer is read whole, without `Range`, and goes
-through the `filter` export. The relay asks a 403, 502 or 503 once more.
+through the plugin's `filter` interface. The relay asks a 403, 502 or 503 once more.
 
 Halcyon plans no relay: the probe of 2026-11-23 showed mpv can read googlevideo URLs directly. A relay with no filter
 is the fallback if random 403s show up mid-stream.
@@ -59,6 +61,6 @@ The contract has no chapters and no notion of quality variants; see
 
 ## Sources
 
-- [wit/provider.wit](../../wit/provider.wit)
+- [Cargo.toml](../../Cargo.toml) (the contract version)
 - [src/wasm.rs](../../src/wasm.rs)
 - [src/provider.rs](../../src/provider.rs)

@@ -72,5 +72,5 @@ The toolchain (Rust with the `wasm32-wasip2` target) is pinned in `rust-toolchai
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). `wit/provider.wit` comes from Nightglass, MIT as well. YouTube is a trademark of Google
+MIT, see [LICENSE](LICENSE). The Nightglass contract (the `nightglass-plugin` crate) is MIT as well. YouTube is a trademark of Google
 LLC; Halcyon is an independent project.
